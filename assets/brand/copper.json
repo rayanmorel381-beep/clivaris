@@ -1,0 +1,11 @@
+{
+  "ink": "#25262A",
+  "copper": "#EB610D",
+  "background": "#151619",
+  "foreground": "#F9F5ED",
+  "muted": "#ABA9A6",
+  "accent": "#FF8B45",
+  "success": "#84D6B0",
+  "warning": "#FFCA70",
+  "error": "#FF887A"
+}

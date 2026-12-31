@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clivaris</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101421;color:#fafafa;font:16px system-ui;height:100dvh;display:flex;flex-direction:column}header,form{padding:14px;display:flex;gap:12px;align-items:center}header{background:#1b2233}button,input{font:inherit;border:0;border-radius:10px;padding:12px}button{background:#a6e4da;color:#10242f}form{margin:auto;flex-direction:column}main{flex:1;min-height:0}#stop{margin-left:auto} [hidden]{display:none}
+</style>
+<header><strong>Clivaris</strong><span id="mode"></span><button hidden id="stop">Disconnect</button></header>
+<form><label for="pin">Code shown on your computer</label><input id="pin" maxlength="12" required autocomplete="off" autocapitalize="off" spellcheck="false"><button>View screen</button></form>
+<main hidden></main>
+<script type="module">
+import RFB from '/core/rfb.js';
+const form=document.querySelector('form'), main=document.querySelector('main'), stop=document.querySelector('#stop'),mode=document.querySelector('#mode'),pin=document.querySelector('#pin');
+const control=CONTROL_ALLOWED;
+mode.textContent=control?'Control':'View only';
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(!/^[a-f0-9]{12}$/i.test(pin.value))return pin.focus();
+ form.hidden=true;main.hidden=false;stop.hidden=false;
+ const r=new RFB(main,'ws://'+location.host+'/session/'+pin.value.toLowerCase());
+ pin.value='';r.viewOnly=!control;r.scaleViewport=true;r.resizeSession=false;
+ stop.onclick=()=>r.disconnect();
+ r.addEventListener('disconnect',()=>{main.hidden=true;stop.hidden=true;form.hidden=false;mode.textContent='Session closed or code rejected';});
+};
+</script></html>

@@ -1,0 +1,6 @@
+target/
+versions/
+*.rs.bk
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,17 @@
+{
+  "background": "#100B20",
+  "foreground": "#F8F3FF",
+  "muted": "#B9AED3",
+  "accent": "#CA7AFF",
+  "cyan": "#00E9FF",
+  "success": "#00F5C4",
+  "warning": "#FF8D18",
+  "error": "#FF596D",
+  "folds": [
+    ["#390081","#7600DB","#36047D"],
+    ["#00374F","#008779"],
+    ["#EE00FF","#9952FF","#10E9C0","#00FFD0","#00EAFF"],
+    ["#FFAF00","#FF6600","#FF3900"],
+    ["#7500EB","#4C26FF","#00CDFF","#00FFCC","#FFB400","#FF6200"]
+  ]
+}

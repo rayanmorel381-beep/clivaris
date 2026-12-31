@@ -1,0 +1,27 @@
+#!/bin/bash
+# Build the two local TigerVNC helpers. No daemon or systemd unit is installed.
+set -euo pipefail
+stage=$(realpath "$1")
+work="$PWD/target/screen-check"
+mkdir -p "$work/debian"
+touch "$work/debian/control"
+archive="$work/source.tar.xz"
+if [[ ! -f "$archive" ]]; then
+    curl -fsSL https://deb.debian.org/debian/pool/main/t/tigervnc/tigervnc_1.16.2+dfsg.orig.tar.xz -o "$archive.part"
+    mv "$archive.part" "$archive"
+fi
+echo "88a070aad8bca22e0d190e95a6cf078347bb86722f89070ace45939ee8833045  $archive" | sha256sum -c -
+mkdir -p "$work/source"
+tar -xf "$archive" -C "$work/source" --strip-components=1
+cmake -S "$work/source" -B "$work/build" -DCMAKE_SKIP_RPATH=ON -DENABLE_WAYLAND=ON -DBUILD_VIEWER=OFF -DENABLE_GNUTLS=OFF -DENABLE_H264=OFF
+cmake --build "$work/build" --target w0vncserver x0vncserver -j4
+dest="$stage/usr/lib/clivaris"
+for name in w0vncserver x0vncserver; do
+    install -Dm755 "$work/build/unix/$name/$name" "$dest/$name"
+done
+deps=$(cd "$work" && dpkg-shlibdeps -O "$dest/"* | sed -n 's/^shlibs:Depends=//p')
+test -n "$deps"
+sed -i "s|@SCREEN@|$deps|" "$stage/DEBIAN/control"
+doc="$stage/usr/share/doc/clivaris-projets/tigervnc"
+install -Dm644 "$archive" "$doc/tigervnc_1.16.2+dfsg.orig.tar.xz"
+install -m644 "$work/source/LICENCE.TXT" "$0" "$doc/"

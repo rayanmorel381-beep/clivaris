@@ -1,0 +1,8 @@
+[package]
+name = "clivaris-brand"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+omnifile = { git = "https://github.com/rayanmorel381-beep/Omnifile.git", rev = "93c75463ee990a0efe514a29d716ef1f4832b57a", default-features = false, features = ["json", "glb"] }

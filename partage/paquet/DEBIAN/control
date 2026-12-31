@@ -1,0 +1,7 @@
+Package: clivaris-projets
+Version: 0.1.0
+Architecture: @ARCH@
+Maintainer: Clivaris <contact@localhost>
+Depends: coreutils, sshfs, zenity, openssh-client, xdg-utils, fuse3, util-linux, tigervnc-viewer, adb, novnc (>= 1.4), @SCREEN@
+Recommends: openssh-server, x-terminal-emulator, avahi-daemon, systemd, wl-clipboard, xclip
+Description: Remote access over Tailscale and OpenSSH

@@ -1,0 +1,46 @@
+[package]
+name = "Clivaris"
+version = "0.1.0"
+edition = "2021"
+publish = false
+readme = "README.md"
+repository = "https://github.com/rayanmorel381-beep/clivaris"
+
+[features]
+default = ["remote"]
+remote = ["omnifile/websocket", "omnifile/http"]
+
+[lib]
+name = "clivaris"
+path = "src/lib.rs"
+
+[[bin]]
+name = "clivaris"
+path = "src/main.rs"
+
+[[test]]
+name = "agent_loop"
+
+[[test]]
+name = "render"
+
+[dependencies]
+primaris = "0.0.2"
+omnifile = { git = "https://github.com/rayanmorel381-beep/Omnifile.git", rev = "93c75463ee990a0efe514a29d716ef1f4832b57a", default-features = false, features = ["json"] }
+logaris = { git = "https://github.com/rayanmorel381-beep/logaris.git", rev = "e9a53f044fdbb09986bf23488428a18d0fb18705" }
+
+[[test]]
+name = "remote_cli"
+required-features = ["remote"]
+
+[[test]]
+name = "terminal"
+
+[[test]]
+name = "workspace"
+
+[[test]]
+name = "render_ai"
+
+[[test]]
+name = "launch"

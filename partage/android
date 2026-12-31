@@ -1,0 +1,16 @@
+#!/bin/bash
+# Official portable scrcpy distribution. Use the system ADB client.
+set -euo pipefail
+version=5.1
+archive="scrcpy-linux-x86_64-v$version"
+mkdir -p target/android
+file="target/android/$archive.tar.gz"
+if [[ ! -f "$file" ]]; then
+    curl -fsSL "https://github.com/Genymobile/scrcpy/releases/download/v$version/$archive.tar.gz" -o "$file.part"
+    mv "$file.part" "$file"
+fi
+echo "2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e  $file" | sha256sum -c -
+out="$1/usr/lib/clivaris/android"
+mkdir -p "$out"
+tar -xzf "$file" -C "$out" --strip-components=1 "$archive/scrcpy" "$archive/scrcpy-server" "$archive/scrcpy.png" "$archive/disconnected.png" "$archive/LICENSE"
+ln -s /usr/bin/adb "$out/adb"

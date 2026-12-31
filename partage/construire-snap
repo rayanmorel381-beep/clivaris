@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+deb=partage/clivaris-projets.deb
+[[ $(dpkg-deb -f "$deb" Architecture) == amd64 ]]
+version=$(dpkg-deb -f "$deb" Version)
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+dpkg-deb -x "$deb" "$stage"
+chmod 755 "$stage"
+mkdir -p "$stage/meta/gui"
+sed 's/^Exec=.*/Exec=clivaris/' "$stage/usr/share/applications/clivaris-projets.desktop" > "$stage/meta/gui/clivaris.desktop"
+cat > "$stage/meta/snap.yaml" <<META
+name: clivaris
+version: '$version'
+summary: Remote projects and screen sharing over Tailscale
+description: |
+  Manage paired devices, transfer project folders and request screen access.
+  Uses the host's Tailscale, OpenSSH and SSHFS installation.
+base: core24
+architectures: [amd64]
+confinement: classic
+grade: devel
+apps:
+  clivaris:
+    command: usr/bin/clivaris
+META
+snap pack --check-skeleton "$stage"
+snap pack "$stage" partage
+(cd partage && sha256sum "clivaris_${version}_amd64.snap" > "clivaris_${version}_amd64.snap.sha256")

@@ -1,0 +1,10 @@
+{
+  "background":"#181529","foreground":"#F5F1FF","muted":"#BAB0D4","accent":"#AA7AF0","cyan":"#45C9E6","success":"#38CFB6","warning":"#FF985B","error":"#ED7289",
+  "folds":[
+    ["#8560C7","#7353B8","#674AA4"],
+    ["#237C99","#31A9A7"],
+    ["#B472EF","#947EF0","#639FEA","#45C9E6","#38CFB6"],
+    ["#FFB56F","#FF985B","#F67D50"],
+    ["#9763E5","#7782EE","#45BBE9","#38CFB6"]
+  ]
+}

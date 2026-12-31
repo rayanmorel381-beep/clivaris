@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280">
+<title>Clivaris</title>
+<defs>
+<linearGradient id="top" x1="0" y1=".75" x2="1" y2=".25"><stop stop-color="#B472EF"/><stop offset=".25" stop-color="#947EF0"/><stop offset=".5" stop-color="#639FEA"/><stop offset=".75" stop-color="#45C9E6"/><stop offset="1" stop-color="#38CFB6"/></linearGradient>
+<linearGradient id="base" x1="0" y1=".7" x2="1" y2=".3"><stop stop-color="#9763E5"/><stop offset=".33" stop-color="#7782EE"/><stop offset=".67" stop-color="#45BBE9"/><stop offset="1" stop-color="#38CFB6"/></linearGradient>
+<linearGradient id="left" x2="0" y2="1"><stop stop-color="#8560C7"/><stop offset="1" stop-color="#674AA4"/></linearGradient>
+<linearGradient id="right"><stop stop-color="#237C99"/><stop offset="1" stop-color="#31A9A7"/></linearGradient>
+<linearGradient id="peach" x2="1" y2=".4"><stop stop-color="#FFB56F"/><stop offset="1" stop-color="#F67D50"/></linearGradient>
+</defs>
+<g transform="translate(73 15) scale(.9)">
+<path fill="url(#right)" d="M715 322L873 418 972 359V190Z"/>
+<path fill="url(#left)" d="M278 341L489 455V595L278 721Z"/>
+<path fill="url(#top)" d="M278 341L489 459 972 190 750 61Z"/>
+<path fill="url(#peach)" d="M278 721L489 592 655 690 427 813Z"/>
+<path fill="url(#base)" d="M427 813L591 914 982 692 823 593Z"/>
+</g>
+<g transform="translate(74 946) scale(1.25)" fill="#665794" fill-rule="evenodd">
+<path d="M183 51L149 72C119 24 48 44 48 104S120 184 150 136L184 156C136 237 5 205 5 104S137 -28 183 51Z"/>
+<path d="M202 5H241V198H202Z M266 60H305V198H266Z M639 60H678V198H639Z"/>
+<circle cx="285.5" cy="23" r="22"/><circle cx="658.5" cy="23" r="22"/>
+<path d="M320 60H362L394 151 426 60H467L412 198H375Z"/>
+<path d="M578 60H616V198H578V183C541 223 470 195 470 129S541 35 578 75ZM509 129C509 180 579 180 579 129S509 78 509 129Z" transform="translate(-3 0)"/>
+<path d="M703 60H741V85Q753 56 785 57V98Q742 95 742 139V198H703Z"/>
+<path d="M871 77L850 101C834 85 805 84 805 97C805 115 878 104 878 155C878 208 802 217 769 179L791 155C809 175 840 176 840 161C840 142 768 153 768 100C768 54 833 41 871 77Z" transform="translate(53 0) scale(.97 1)"/>
+</g></svg>

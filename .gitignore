@@ -1,0 +1,14 @@
+/target/
+/tools/brand/target/
+Cargo.lock
+*.rs.bk
+*.log
+.env
+.env.*
+!.env.example
+versions/
+
+target/
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+cargo build --release --no-default-features --features remote --bin clivaris --target-dir target
+cp -R partage/paquet/. "$stage/"
+sed -i "s/@ARCH@/$(dpkg --print-architecture)/" "$stage/DEBIAN/control"
+bash partage/ecran "$stage"
+if [[ $(dpkg --print-architecture) == amd64 ]]; then
+    bash partage/android "$stage"
+fi
+install -Dm755 target/release/clivaris "$stage/usr/bin/clivaris"
+ln -s clivaris "$stage/usr/bin/clivaris-projets"
+chmod -R go-w "$stage"
+chmod 755 "$stage"
+dpkg-deb --root-owner-group -b "$stage" partage/clivaris-projets.deb

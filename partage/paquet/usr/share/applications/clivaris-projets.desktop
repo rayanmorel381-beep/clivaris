@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Clivaris
+Exec=clivaris-projets
+Icon=folder-remote
+Categories=Network;FileTransfer;
+Terminal=false
